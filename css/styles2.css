@@ -598,3 +598,67 @@ body {
     margin: 5px 10px;
   }
 */
+
+/* Barrierefreiheit & Navigation */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background-color: #ffe39e;
+  color: #5b0000;
+  padding: 10px 15px;
+  font-family: Cochin, Garamond, serif;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.header .back {
+  display: flex;
+  justify-content: center;
+}
+
+.back-link {
+  display: inline-block;
+  font-family: Cochin, Garamond, serif;
+  font-size: 4vw;
+  color: #5b0000;
+  text-decoration: none;
+  margin: 10px 0;
+}
+
+.back-link:hover {
+  color: #bf4040;
+}
+
+.introduction address {
+  font-style: normal;
+  margin: 0;
+}
+
+@media only screen and (min-width: 600px) {
+  .back-link {
+    font-size: 2vw;
+  }
+}
+
+@media only screen and (min-width: 992px) {
+  .back-link {
+    font-size: 1.5vw;
+  }
+}

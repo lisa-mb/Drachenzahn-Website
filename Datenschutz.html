@@ -30,37 +30,43 @@
 
 <body>
 
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
   <!--DRACHENZAHN-->
-  <a href="index.html" class="back">
-  <div class="header">
+  <header class="header">
+    <a href="index.html" class="back" aria-label="Kinderladen Drachenzahn – zur Startseite">
+      <img src="images/DracheDrachenzahn.png" class="logo" alt="Logo des Kinderladens Drachenzahn">
 
-    <img src="images/DracheDrachenzahn.png" class="logo" alt="Drachenzahnlogo">
+      <div>
+        <p class="kinderladen">Kinderladen</p>
+        <p class="drachenzahn"><span style="color:#ff7700;">D</span><span style="color:#ff0000;">r</span><span style="color:#6aae69;">a</span><span style="color:#1691fc;">c</span><span style="color:#ff7700;">h</span><span style="color:#287109;">e</span><span style="color:#ff0000;">n</span><span style="color:#ff7700;">z</span><span style="color:#1691fc;">a</span><span style="color:#6aae69;">h</span><span style="color:#ff7700;">n</span></p>
+        <p class="friedenauer">Friedenauer Elterninitiative für eine Kita e.V.</p>
+      </div>
+    </a>
+  </header>
 
-    <div>
-      <h6 class="kinderladen">Kinderladen</h6>
-      <h1 class="drachenzahn"><span style="color:#ff7700;">D</span><span style="color:#ff0000;">r</span><span style="color:#6aae69;">a</span><span style="color:#1691fc;">c</span><span style="color:#ff7700;">h</span><span style="color:#287109;">e</span><span style="color:#ff0000;">n</span><span style="color:#ff7700;">z</span><span style="color:#1691fc;">a</span><span style="color:#6aae69;">h</span><span style="color:#ff7700;">n</span></h1>
-      <p class="friedenauer">Friedenauer Elterninitiative für eine Kita e.V.</p>
-    </div>
-
-  </div>
-  </a>
+  <main id="main">
 
   <!--Datenschutz-->
-  <div class="impressum">
-    <h2 class="welcome">Datenschutz</h2>
+  <section class="impressum" aria-labelledby="seitentitel">
+    <h1 class="welcome" id="seitentitel">Datenschutz</h1>
+    <a href="index.html" class="back-link">← Zurück zur Startseite</a>
     <p class="introduction">Diese Website kontaktiert keinerlei externe Dienste und sammelt keine personenbezogenen Daten. <br>
       Zudem werden keine Cookies oder Sessions gespeichert. Wir schätzen eure Privatsphäre!
-      <meta name="viewport" content="width=device-width, initial-scale=1">
     </p>
 
-  </div>
+  </section>
+
+  </main>
 
   <!-- Impressum und Stuff -->
-  <div class="footer">
+  <footer class="footer">
     <a href="Impressum.html" class="footer-link">Impressum</a>
     <a href="Datenschutz.html" class="footer-link">Datenschutz</a>
     <a href="kontakt2.html" class="footer-link">Kontakt</a>
     <p class="footer-link">Copyright © 2026 Drachenzahn</p>
-  </div>
+  </footer>
 
   </body>
+
+</html>
