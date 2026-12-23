@@ -44,6 +44,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+::selection {
+  color: var(--color-text);
+  background-color: #ffd27a;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -159,13 +164,18 @@ picture {
 .introduction {
   margin: 1em 0;
   font-family: var(--font-body);
-  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  font-size: clamp(1rem, 2vw, 1.1875rem);
   color: var(--color-text);
 }
 
 .introduction a {
   text-decoration: none;
   color: var(--color-accent);
+}
+
+.introduction a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .buttonScetch {
@@ -181,7 +191,7 @@ picture {
   margin-top: 2rem;
   padding: 0.9375rem;
   font-family: var(--font-body);
-  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  font-size: clamp(1rem, 2vw, 1.1875rem);
   font-weight: bold;
   color: var(--color-text);
   text-decoration: none;
@@ -189,8 +199,13 @@ picture {
   border-radius: var(--radius);
 }
 
+.contactButton {
+  box-shadow: 0 2px 0 rgb(91 0 0 / 15%);
+}
+
 .contactButton:hover {
-  box-shadow: inset 0 0 0 2px #ffffff;
+  background-color: #ffc233;
+  box-shadow: 0 3px 10px rgb(91 0 0 / 20%);
 }
 
 .scetch {
@@ -239,7 +254,7 @@ picture {
   margin: 0;
   padding: 1.25rem clamp(1.25rem, 10vw, 9rem);
   font-family: var(--font-body);
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.125rem);
   line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-surface);
@@ -249,7 +264,7 @@ picture {
   margin: 0;
   padding: 1.25rem clamp(1.25rem, 10vw, 9rem);
   font-family: var(--font-body);
-  font-size: clamp(1.05rem, 2vw, 1.375rem);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
   font-weight: bold;
   color: var(--color-text);
   background-color: var(--color-surface);
@@ -300,7 +315,7 @@ picture {
   font-size: clamp(1.25rem, 3vw, 1.75rem);
   line-height: 1;
   color: var(--color-text);
-  background-color: transparent;
+  background-color: rgb(91 0 0 / 6%);
   border: 2px solid currentColor;
   border-radius: 50%;
   cursor: pointer;
@@ -308,13 +323,14 @@ picture {
 
 .sliderButton:hover {
   color: #7a5a00;
+  background-color: rgb(91 0 0 / 12%);
 }
 
 .sliderStatus {
   margin: 0;
   min-width: 4rem;
   font-family: var(--font-body);
-  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
   text-align: center;
 }
 
@@ -342,6 +358,9 @@ picture {
 .impressum {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
   padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 8vw, 8rem);
   background-color: var(--color-surface);
 }
@@ -438,7 +457,7 @@ picture {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   font-family: var(--font-body);
-  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
   color: var(--color-text);
   text-decoration: none;
   border-radius: 0.5rem;
@@ -522,13 +541,14 @@ details .route-links {
 
 .route-links a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Footer */
 
 .footer {
   padding: clamp(1.5rem, 4vw, 2.5rem) 1rem;
-  font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+  font-size: clamp(0.9rem, 1.3vw, 1rem);
   color: var(--color-footer-text);
   background-color: var(--color-footer-bg);
 }
@@ -607,16 +627,20 @@ details .route-links {
 
 .back-link {
   display: inline-block;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.5rem -0.5rem;
+  padding: 0.25rem 0.5rem;
   font-family: var(--font-body);
-  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
   color: var(--color-text);
   text-decoration: none;
+  border-radius: 0.5rem;
 }
 
 .back-link:hover {
   color: var(--color-accent);
   text-decoration: underline;
+  text-underline-offset: 3px;
+  background-color: rgb(91 0 0 / 8%);
 }
 
 @media (min-width: 37.5rem) {
