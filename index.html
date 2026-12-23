@@ -43,6 +43,32 @@
         <p class="friedenauer">Friedenauer Elterninitiative für eine Kita e.V.</p>
       </div>
     </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menü mit den Inhalten dieser Seite öffnen">
+      <svg class="icon-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+      <span class="nav-toggle-label">Menü</span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-labelledby="main-nav-title" hidden>
+    <p class="main-nav-title" id="main-nav-title">Inhalte dieser Seite</p>
+    <ul class="main-nav-list">
+      <li><a href="#traeger">Träger</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#raeume">Räumlichkeiten</a></li>
+      <li><a href="#werte">Werte</a></li>
+      <li><a href="#paedagogik">Pädagogik</a></li>
+      <li><a href="#lage">Lage</a></li>
+      <li><a href="#zeiten">Öffnungszeiten</a></li>
+      <li><a href="#infos">Infos</a></li>
+      <li><a href="kontakt2.html">Kontakt</a></li>
+    </ul>
+    </nav>
   </header>
 
   <main id="main">
@@ -60,6 +86,12 @@
     <a href="kontakt2.html" class="contactButton">Jetzt kontaktieren</a>
     <img src="images/Kinderzeichnung.png" class="scetch" alt="Kinderzeichnung">
   </div>
+
+  <a href="#traeger" class="scroll-link" aria-label="Mehr erfahren – zu den Informationen über den Kinderladen">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </a>
 
   </section>
 
@@ -92,112 +124,69 @@
     <h2 id="raeume-heading" class="visually-hidden">Räumlichkeiten</h2>
 
   <!--Slider-->
-    <div class="slideshow">
-
-      <div class="slider" id="slider1">
+    <div class="slideshow" id="raeume-slideshow" data-slideshow aria-roledescription="Karussell" role="region" aria-label="Räumlichkeiten des Kinderladens">
+      <div class="slider" id="slider1" data-slide>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation">ein Ess- und Bastelzimmer, ausgestattet mit Tischen/Stühlen und Regalen, in denen Spiele, Puzzle, Papier, Stifte und weitere Bastelmaterialien, Sprachlerntagebücher und Portfolios sowie Kisten mit verschiedenen Materialien und Gegenständen, die zum Basteln und Werken sowie zum naturwissenschaftlichen Experimentieren benutzt werden können, untergebracht sind.</p>
-
-          <div class="images">
-            <a href="#" class="sliderButton" style="visibility: hidden;"> ◀︎ </a>
-            <img src="images/IMG_0756.jpg" alt="Esszimmer" class="sliderImage">
-            <a href="#slider2" class="sliderButton" aria-label="Nächstes Bild: Lesezimmer"> ▶︎ </a>
-          </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0756.jpg" alt="Ess- und Bastelzimmer mit Tischen, Stühlen und Regalen" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
-
-      <div class="slider" id="slider2">
+      <div class="slider" id="slider2" data-slide hidden>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation">einen Raum, der zur Hälfte zum Lesen bzw. Bilderbücher anschauen und zur anderen Hälfte zum Bauen dient. Dieser Raum ist mit einer gemütlichen Sofaecke, einem Bücherregal und einem Bücherkasten ausgestattet.
           In der Bauecke liegen  Teppiche und es gibt Kisten mit verschiedenen Bausteinen (Holz-, Kapla-, Lego und Magnetbausteine), Holzeisenbahn, Spielzeugautos und –tieren.</p>
-
-        <div class="images">
-          <a href="#slider1" class="sliderButton" aria-label="Vorheriges Bild: Esszimmer"> ◀︎ </a>
-          <img src="images/IMG_0722.jpeg" alt="Lesezimmer" class="sliderImage">
-          <a href="#slider3" class="sliderButton" aria-label="Nächstes Bild: Musikzimmer"> ▶︎ </a>
-        </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0722.jpeg" alt="Lese- und Bauzimmer mit Sofaecke und Bausteinen" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
-
-      <div class="slider" id="slider3">
+      <div class="slider" id="slider3" data-slide hidden>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation">ein Zimmer für Rollenspiele (mit Verkleidungskiste, Kaufmannsladen, Spielküche, Puppen und Zubehör, Arzttasche, Schulranzen, Werkzeugkoffer) und zum Musizieren. Hierfür stehen in einem Schrank verschiedene Orff’sche Instrumente zur Verfügung.</p>
-
-        <div class="images">
-          <a href="#slider2" class="sliderButton" aria-label="Vorheriges Bild: Lesezimmer"> ◀︎ </a>
-          <img src="images/IMG_0772.jpeg" alt="Musikzimmer" class="sliderImage">
-          <a href="#slider4" class="sliderButton" aria-label="Nächstes Bild: Ruheraum"> ▶︎ </a>
-        </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0772.jpeg" alt="Rollenspiel- und Musikzimmer mit Verkleidungskiste und Instrumenten" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
-
-      <div class="slider" id="slider4">
+      <div class="slider" id="slider4" data-slide hidden>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation">einen Ruheraum, in dem die jüngeren Kinder nach dem Essen ihren Mittagsschlaf halten können und der zu den übrigen Zeiten für alle Kinder in kleinen Gruppen als Rückzugs- und Erholungsraum dient.</p>
-
-        <div class="images">
-          <a href="#slider3" class="sliderButton" aria-label="Vorheriges Bild: Musikzimmer"> ◀︎ </a>
-          <img src="images/IMG_0738.jpeg" alt="Ruheraum" class="sliderImage">
-          <a href="#slider5" class="sliderButton" aria-label="Nächstes Bild: Bad"> ▶︎ </a>
-        </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0738.jpeg" alt="Ruheraum mit Matten und Decken" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
-
-      <div class="slider" id="slider5">
+      <div class="slider" id="slider5" data-slide hidden>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation">zwei Bäder, eins davon für die jüngeren Kinder mit sehr kleiner Toilette, Töpfchen und niedrigerem Waschbecken und dazugehörigem Wickeltisch.</p>
-
-        <div class="images">
-          <a href="#slider4" class="sliderButton" aria-label="Vorheriges Bild: Ruheraum"> ◀︎ </a>
-          <img src="images/IMG_0727.jpeg" alt="Bad" class="sliderImage">
-          <a href="#slider6" class="sliderButton" aria-label="Nächstes Bild: Küche"> ▶︎ </a>
-        </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0727.jpeg" alt="Bad mit Wickeltisch und kleiner Toilette" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
-
-      <div class="slider" id="slider6">
+      <div class="slider" id="slider6" data-slide hidden>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation"> eine Küche.</p>
-
-        <div class="images">
-          <a href="#slider5" class="sliderButton" aria-label="Vorheriges Bild: Bad"> ◀︎ </a>
-          <img src="images/IMG_0725.jpeg" alt="Küche" class="sliderImage">
-          <a href="#slider7" class="sliderButton" aria-label="Nächstes Bild: Garderobe"> ▶︎ </a>
-        </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0725.jpeg" alt="Küche" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
-
-      <div class="slider" id="slider7">
+      <div class="slider" id="slider7" data-slide hidden>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation"> eine Garderobe.</p>
-
-        <div class="images">
-          <a href="#slider6" class="sliderButton" aria-label="Vorheriges Bild: Küche"> ◀︎ </a>
-          <img src="images/IMG_0742.jpeg" alt="Garderobe" class="sliderImage">
-          <a href="#slider8" class="sliderButton" aria-label="Nächstes Bild: Garten"> ▶︎ </a>
-        </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0742.jpeg" alt="Garderobe" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
-
-      <div class="slider" id="slider8">
+      <div class="slider" id="slider8" data-slide hidden>
         <h3 class="moreInformationHeading">Unser Kinderladen bietet den Kindern ...</h3>
         <p class="moreInformation">einen Garten mit ein paar Bäumen (darunter ein Apfel- und ein Pflaumenbaum) und Büschen, Buddelkiste, Rutsche, einem kleinen Spielhäuschen, verschiedenen Blumenkästen und Pflanztrögen sowie Freifläche zum Spielen und Fahren mit verschiedenen Fahrzeugen (Dreirad, Bobbycar, Laufrad), Hüpfen auf Hüpfbällen sowie Laufen auf Stelzen.</p>
-
-        <div class="images">
-          <a href="#slider7" class="sliderButton" aria-label="Vorheriges Bild: Garderobe"> ◀︎ </a>
-          <img src="images/IMG_0730.jpeg" alt="Garten" class="sliderImage">
-          <a href="#" class="sliderButton" style="visibility: hidden;"> ▶︎ </a>
-        </div>
-
+        <figure class="slide-figure">
+          <img src="images/IMG_0730.jpeg" alt="Garten mit Spielhäuschen, Rutsche und Buddelkiste" class="sliderImage" loading="lazy" decoding="async">
+        </figure>
       </div>
-
+      <div class="slider-controls">
+        <button type="button" class="sliderButton" data-slide-prev aria-label="Vorheriges Bild" aria-controls="raeume-slideshow">◀︎</button>
+        <p class="sliderStatus" aria-live="polite" data-slide-status>1 / 8</p>
+        <button type="button" class="sliderButton" data-slide-next aria-label="Nächstes Bild" aria-controls="raeume-slideshow">▶︎</button>
+      </div>
     </div>
 
   </details>
@@ -280,6 +269,8 @@
     <a href="kontakt2.html" class="footer-link">Kontakt</a>
     <p class="footer-link">Copyright © 2026 Drachenzahn</p>
   </footer>
+
+  <script src="js/main.js" defer></script>
 
 </body>
 

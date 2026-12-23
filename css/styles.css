@@ -55,36 +55,43 @@ img {
 /* Header */
 
 .header {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   background-color: var(--color-bg);
-  padding-top: 0.625rem;
+  padding: 0.625rem 0.75rem 0.25rem;
 }
 
 .header .back {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  width: 100%;
   text-decoration: none;
   color: inherit;
 }
 
+.header .back > div {
+  min-width: 0;
+}
+
 .logo {
-  height: clamp(5rem, 10vw, 10rem);
-  margin-right: clamp(1rem, 5vw, 5rem);
+  height: clamp(3.75rem, 15vw, 5rem);
+  margin-right: clamp(0.5rem, 3vw, 1rem);
 }
 
 .kinderladen {
   font-family: var(--font-display);
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-size: clamp(0.85rem, 3.5vw, 1.25rem);
   color: var(--color-text);
-  margin: 0.9375rem 0 0 1.25rem;
+  margin: 0.5rem 0 0 0.5rem;
 }
 
 .drachenzahn {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-size: clamp(1.5rem, 8vw, 2.5rem);
   line-height: 1.1;
   color: var(--color-text);
   margin: 0;
@@ -93,8 +100,8 @@ img {
 .friedenauer {
   margin: 0;
   font-family: var(--font-body);
-  font-size: clamp(0.875rem, 2vw, 1.25rem);
-  padding-left: 1.25rem;
+  font-size: clamp(0.65rem, 2.6vw, 1rem);
+  padding-left: 0.5rem;
   color: var(--color-text);
   opacity: 0.8;
 }
@@ -228,42 +235,64 @@ img {
 /* Slideshow */
 
 .slideshow {
-  display: flex;
-  overflow: hidden;
+  padding-bottom: 1.5rem;
   background-color: var(--color-surface);
 }
 
-.slider {
-  width: 100%;
-  height: 100%;
-  flex-shrink: 0;
+.slider[hidden] {
+  display: none;
 }
 
-.images {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: center;
-  margin: 1.25rem;
+.slide-figure {
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 8vw, 6rem);
 }
 
 .sliderImage {
-  width: min(75vw, 100%);
-  object-fit: contain;
-  margin: clamp(0.5rem, 2vw, 2rem);
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .sliderButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0.5rem;
-  font-size: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
   line-height: 1;
   color: var(--color-text);
-  text-decoration: none;
+  background-color: transparent;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
 }
 
 .sliderButton:hover {
   color: #7a5a00;
+}
+
+.sliderStatus {
+  margin: 0;
+  min-width: 4rem;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  text-align: center;
 }
 
 .logos {
@@ -297,6 +326,136 @@ img {
 .impressum,
 .top-container.subpage {
   padding-top: 0.75rem;
+}
+
+/* Navigation */
+
+.nav-toggle {
+  position: static;
+  z-index: 110;
+  margin: 0.25rem 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-text);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  background-color: rgb(91 0 0 / 8%);
+}
+
+.nav-toggle-label {
+  white-space: nowrap;
+}
+
+.nav-toggle .icon-close {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+.nav-toggle[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+.main-nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 105;
+  width: 100%;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid rgb(91 0 0 / 15%);
+  border-radius: 0 0 0.75rem 0.75rem;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 12%);
+}
+
+.main-nav[hidden] {
+  display: none;
+}
+
+.main-nav-title {
+  margin: 0;
+  padding: 0.75rem 1rem 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--color-text);
+  opacity: 0.7;
+}
+
+.main-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.5rem clamp(0.75rem, 4vw, 2rem);
+  list-style: none;
+}
+
+.main-nav-list a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.main-nav-list a:hover {
+  background-color: rgb(91 0 0 / 8%);
+}
+
+/* Scroll-Link */
+
+.scroll-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 1.5rem auto 0;
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.65;
+}
+
+.scroll-link:hover,
+.scroll-link:focus-visible {
+  opacity: 1;
+}
+
+.scroll-link[hidden] {
+  display: none;
+}
+
+.scroll-link.is-floating {
+  position: fixed;
+  bottom: clamp(1.5rem, 4vh, 3rem);
+  left: 50%;
+  z-index: 90;
+  margin: 0;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1px 2px rgb(255 255 255 / 80%));
 }
 
 /* Footer */
@@ -371,6 +530,50 @@ img {
 }
 
 @media (min-width: 37.5rem) {
+  .header {
+    flex-wrap: nowrap;
+    padding: 0.625rem clamp(6.5rem, 12vw, 9rem) 0 clamp(0.75rem, 3vw, 2rem);
+  }
+
+  .header .back {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .logo {
+    height: clamp(5rem, 10vw, 10rem);
+    margin-right: clamp(1rem, 5vw, 5rem);
+  }
+
+  .kinderladen {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    margin: 0.9375rem 0 0 1.25rem;
+  }
+
+  .drachenzahn {
+    font-size: clamp(2rem, 7vw, 4.5rem);
+  }
+
+  .friedenauer {
+    font-size: clamp(0.875rem, 2vw, 1.25rem);
+    padding-left: 1.25rem;
+  }
+
+  .nav-toggle {
+    position: absolute;
+    right: clamp(1.5rem, 5vw, 3rem);
+    bottom: 0.5rem;
+    margin: 0;
+  }
+
+  .main-nav {
+    right: clamp(1.5rem, 5vw, 3rem);
+    left: auto;
+    width: min(18rem, calc(100% - 1.5rem));
+    border: 1px solid rgb(91 0 0 / 15%);
+    border-radius: 0.75rem;
+  }
+
   .buttonScetch {
     flex-direction: row;
     justify-content: space-between;
@@ -387,11 +590,6 @@ img {
     align-self: flex-end;
     width: min(25vw, 18rem);
     margin-top: 0;
-  }
-
-  .sliderImage {
-    width: 55vw;
-    margin: 0 clamp(1rem, 5vw, 4rem) 2rem;
   }
 }
 
