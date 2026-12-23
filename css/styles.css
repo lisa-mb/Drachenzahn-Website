@@ -47,6 +47,10 @@ img {
   height: auto;
 }
 
+picture {
+  display: contents;
+}
+
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: 3px;
@@ -78,6 +82,7 @@ img {
 }
 
 .logo {
+  width: auto;
   height: clamp(3.75rem, 15vw, 5rem);
   margin-right: clamp(0.5rem, 3vw, 1rem);
 }
